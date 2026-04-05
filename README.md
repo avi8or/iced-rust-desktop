@@ -1,6 +1,6 @@
-# iced-rust-desktop
+# iced-rust
 
-`iced-rust-desktop` is a self-contained local plugin for Rust desktop UI work with:
+`iced-rust` publishes the self-contained local `iced-rust-desktop` plugin for Rust desktop UI work with:
 
 - version-aware Iced docs lookup
 - official Rust docs lookup
@@ -28,7 +28,7 @@ Inside the target project:
 
 ```bash
 mkdir -p plugins
-git clone https://github.com/avi8or/iced-rust-desktop.git plugins/iced-rust-desktop
+git clone https://github.com/avi8or/iced-rust.git plugins/iced-rust-desktop
 bash plugins/iced-rust-desktop/scripts/setup_repo_hooks.sh
 ```
 
@@ -123,7 +123,7 @@ Example:
 
 ```bash
 mkdir -p plugins
-git clone https://github.com/avi8or/iced-rust-desktop.git plugins/iced-rust-desktop
+git clone https://github.com/avi8or/iced-rust.git plugins/iced-rust-desktop
 ```
 
 ### 2. Codex integration
@@ -306,7 +306,7 @@ This will:
 Published repo root:
 
 ```text
-iced-rust-desktop/
+iced-rust/
 ├── .codex-plugin/plugin.json
 ├── .mcp.json
 ├── hooks.json
