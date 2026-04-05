@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "rust-iced-docs": {
+      "command": "bash",
+      "args": [
+        "-lc",
+        "cwd=\"$PWD\"; git_root=$(git rev-parse --show-toplevel 2>/dev/null || true); for candidate in \"$cwd\" \"$cwd/plugins/iced-rust-desktop\" \"$git_root\" \"$git_root/plugins/iced-rust-desktop\"; do if [ -n \"$candidate\" ] && [ -f \"$candidate/.codex-plugin/plugin.json\" ] && [ -f \"$candidate/scripts/rust_iced_docs_mcp.py\" ]; then exec python3 \"$candidate/scripts/rust_iced_docs_mcp.py\"; fi; done; echo 'iced-rust-desktop: unable to locate plugin root for MCP server' >&2; exit 1"
+      ],
+      "note": "Local MCP server for crates.io discovery plus official Rust and version-pinned Iced docs."
+    }
+  }
+}

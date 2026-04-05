@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -lc 'cwd=\"$PWD\"; git_root=$(git rev-parse --show-toplevel 2>/dev/null || true); for candidate in \"$cwd\" \"$cwd/plugins/iced-rust-desktop\" \"$git_root\" \"$git_root/plugins/iced-rust-desktop\"; do if [ -n \"$candidate\" ] && [ -f \"$candidate/.codex-plugin/plugin.json\" ] && [ -f \"$candidate/scripts/protect_workspace_files.sh\" ]; then exec bash \"$candidate/scripts/protect_workspace_files.sh\"; fi; done; echo \"iced-rust-desktop: unable to locate plugin root for protect hook\" >&2; exit 1'"
+          },
+          {
+            "type": "command",
+            "command": "bash -lc 'cwd=\"$PWD\"; git_root=$(git rev-parse --show-toplevel 2>/dev/null || true); for candidate in \"$cwd\" \"$cwd/plugins/iced-rust-desktop\" \"$git_root\" \"$git_root/plugins/iced-rust-desktop\"; do if [ -n \"$candidate\" ] && [ -f \"$candidate/.codex-plugin/plugin.json\" ] && [ -f \"$candidate/scripts/require_recent_doc_lookup.sh\" ]; then exec bash \"$candidate/scripts/require_recent_doc_lookup.sh\"; fi; done; echo \"iced-rust-desktop: unable to locate plugin root for docs guard\" >&2; exit 1'"
+          },
+          {
+            "type": "command",
+            "command": "bash -lc 'cwd=\"$PWD\"; git_root=$(git rev-parse --show-toplevel 2>/dev/null || true); for candidate in \"$cwd\" \"$cwd/plugins/iced-rust-desktop\" \"$git_root\" \"$git_root/plugins/iced-rust-desktop\"; do if [ -n \"$candidate\" ] && [ -f \"$candidate/.codex-plugin/plugin.json\" ] && [ -f \"$candidate/scripts/suggest_iced_ux_skill.sh\" ]; then exec bash \"$candidate/scripts/suggest_iced_ux_skill.sh\"; fi; done; echo \"iced-rust-desktop: unable to locate plugin root for UX reminder\" >&2; exit 1'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -lc 'cwd=\"$PWD\"; git_root=$(git rev-parse --show-toplevel 2>/dev/null || true); for candidate in \"$cwd\" \"$cwd/plugins/iced-rust-desktop\" \"$git_root\" \"$git_root/plugins/iced-rust-desktop\"; do if [ -n \"$candidate\" ] && [ -f \"$candidate/.codex-plugin/plugin.json\" ] && [ -f \"$candidate/scripts/post_edit_rust_fmt.sh\" ]; then exec bash \"$candidate/scripts/post_edit_rust_fmt.sh\"; fi; done; echo \"iced-rust-desktop: unable to locate plugin root for post-edit format\" >&2; exit 1'"
+          },
+          {
+            "type": "command",
+            "command": "bash -lc 'cwd=\"$PWD\"; git_root=$(git rev-parse --show-toplevel 2>/dev/null || true); for candidate in \"$cwd\" \"$cwd/plugins/iced-rust-desktop\" \"$git_root\" \"$git_root/plugins/iced-rust-desktop\"; do if [ -n \"$candidate\" ] && [ -f \"$candidate/.codex-plugin/plugin.json\" ] && [ -f \"$candidate/scripts/post_write_iced_guard.sh\" ]; then exec bash \"$candidate/scripts/post_write_iced_guard.sh\"; fi; done; echo \"iced-rust-desktop: unable to locate plugin root for post-write guard\" >&2; exit 1'"
+          }
+        ]
+      }
+    ]
+  }
+}

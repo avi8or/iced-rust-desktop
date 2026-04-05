@@ -1,0 +1,35 @@
+{
+  "name": "iced-rust-desktop",
+  "version": "0.1.0",
+  "description": "Build, migrate, review, and refine Rust desktop apps targeting Iced with version-aware docs, crate discovery, and desktop UX guidance.",
+  "author": {
+    "name": "Tyler Miller"
+  },
+  "license": "MIT",
+  "keywords": [
+    "rust",
+    "iced",
+    "egui",
+    "desktop",
+    "mcp",
+    "docs"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks.json",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Iced Rust Desktop",
+    "shortDescription": "Build or migrate Rust desktop apps to Iced with version-aware docs, crate discovery, and UX review guidance",
+    "longDescription": "Use Iced Rust Desktop to scaffold new Iced apps, refactor egui apps toward Iced, review architecture and state flow, audit layout and desktop interaction quality, and consult official Rust, Cargo, Clippy, rustc, Rust Reference, crates.io, and version-pinned Iced docs through a plugin-local MCP server.",
+    "developerName": "Tyler Miller",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": "Audit this Rust desktop app, resolve the current UI stack, consult the official docs connector before proposing APIs, and improve either the Iced architecture, the desktop UX, or the egui-to-Iced migration plan.",
+    "brandColor": "#0F4C81",
+    "screenshots": []
+  }
+}
