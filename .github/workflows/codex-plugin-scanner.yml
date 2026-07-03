@@ -6,12 +6,14 @@ on:
     paths:
       - '.codex-plugin/**'
       - 'skills/**'
+      - 'hooks.json'
       - '.mcp.json'
   pull_request:
     branches: [main]
     paths:
       - '.codex-plugin/**'
       - 'skills/**'
+      - 'hooks.json'
       - '.mcp.json'
 
 permissions:
